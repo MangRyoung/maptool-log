@@ -1404,7 +1404,7 @@ async function seedSample(){
    if(!d.t&&!d.img)return null;const name=(d.as||(!d.sms&&d.ch!=='ooc'&&d.from&&d.from!=='gm'&&T[d.from]&&T[d.from].name)||r.who||'').trim();   /* 좌석의 세션 대사는 플레이어 닉 대신 그 캐릭터 이름 */
    const t0=String(d.t||'').trim();let narr=/^\*([\s\S]+)\*$/.exec(t0);
    /* 오레마스 새 줄 규칙(data.nf=1, 2026-10-20~): 따옴표로 감싸지 않은 글은 지문 — 오레마스 lineFmt 와 같게. 옛 줄(nf 없음)은 *…* 만 지문 */
-   if(!narr&&d.nf&&d.ch!=='ooc'&&t0&&!/^["“「『][\s\S]*["”」』]$/.test(t0))narr=[t0,t0];
+   if(!narr&&d.nf&&d.ch!=='ooc'&&t0&&!/^["“「『][\s\S]*["”」』]$/.test(t0)&&!/^['‘](?:[^'‘’\n]|(?<=[A-Za-z])['’](?=[A-Za-z]))+['’]$/.test(t0))narr=[t0,t0];   /* 12-23: '…' 로 감싼 줄 = 생각 말풍선(대사) */
    const tk=narr?textToks(narr[1],{i:true}):textToks(d.t);
    if(d.img&&SAFE_SRC.test(String(d.img))){if(tk.length)tk.push({t:'br'});tk.push({t:'img',src:String(d.img)})}
    if(!tk.length)return null;
